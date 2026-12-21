@@ -88,7 +88,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const formData = new FormData(form);
         const breakdown = { items: [{ text: '基本料金', price: priceConfig.base }], multipliers: [], hasDiscount: false };
         let total = priceConfig.base;
-        let multiplier = 1;
         const addItem = (config, value) => {
             if (config && config[value]) {
                 const item = config[value];
@@ -127,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
             breakdown.multipliers.push(`${effect.text} (+${Math.round(rate * 100)}%): ¥${extraCharge.toLocaleString()}`);
         });
         
-        let finalTotal = total * multiplierChargeTotal;
+        let finalTotal = total + multiplierChargeTotal;
         let discountAmount = 0;
         if (breakdown.hasDiscount) {
             const discountedTotal = finalTotal / 1.3;
