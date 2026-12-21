@@ -22,13 +22,13 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         opt: {
             hs: { price: 2000, text: "立ち絵の髪揺れ" },
-            nc: { price: 10000, text: "クレジット記載なし" },
             sb: { price: 4000, text: "絵コンテ打ち合わせ"},
             pt: { price: 4000, text: "実績公開時期の指定" },
             il: { price: 5000, text: "イラスト加工・レイヤー分け作業" },
-            su: { multiplier: 1.3, text: "二次使用料" },
+            su: { addRate: 0.3, text: "二次使用料" },
+            cu: { addRate: 0.5, text: "商用利用" },
+            nc: { multiplier: 1.5, text: "クレジット記載なし" },
             ct: { multiplier: 1.5, text: "著作権譲渡" },
-            cu: { multiplier: 1.5, text: "商用利用" },
             np: { multiplier: 2, text: "ポートフォリオ掲載不可" },
             bd: { isDiscount: true, text: "駆け出しクリエイター応援値引き" }
         }
@@ -105,6 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (coverStyle === 'hg' || coverStyle === 'og' || originalStyle === 'o-cho') {
             addItem(priceConfig.p, formData.get("p"));
         }
+        
         const selectedOpts = formData.getAll('opt');
         selectedOpts.forEach(value => {
             const effect = priceConfig.opt[value];
@@ -115,18 +116,27 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        let multiplierChargeTotal = 0;
+        let rateChargeTotal = 0;
+        selectedOpts.forEach(value => {
+            const effect = priceConfig.opt[value];
+            if (!effect || !effect.addRate) return;
+
+            const extraCharge = Math.round(total * effect.addRate);
+            rateChargeTotal += extraCharge;
+            breakdown.multipliers.push(`${effect.text} (+${Math.round(effect.addRate)}%): ¥${extraCharge.toLocaleString()}`);
+        });
+
+        let finalTotal = total + rateChargeTotal;
         selectedOpts.forEach(value => {
             const effect = priceConfig.opt[value];
             if (!effect || !effect.multiplier) return;
 
-            const rate = effect.multiplier - 1;
-            const extraCharge = Math.round(total * rate);
-            multiplierChargeTotal += extraCharge;
-            breakdown.multipliers.push(`${effect.text} (+${Math.round(rate * 100)}%): ¥${extraCharge.toLocaleString()}`);
+            const before = finalTotal;
+            finalTotal = Math.round(finalTotal * effect.multiplier);
+            const diff = finalTotal - before;
+            breakdown.multipliers.push(`${effect.text} (×${effect.multiplier}): ¥${diff.toLocaleString()}`);
         });
         
-        let finalTotal = total + multiplierChargeTotal;
         let discountAmount = 0;
         if (breakdown.hasDiscount) {
             const discountedTotal = finalTotal / 1.3;
