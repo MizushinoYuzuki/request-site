@@ -106,19 +106,28 @@ document.addEventListener("DOMContentLoaded", function () {
         if (coverStyle === 'hg' || coverStyle === 'og' || originalStyle === 'o-cho') {
             addItem(priceConfig.p, formData.get("p"));
         }
-        formData.getAll('opt').forEach(value => {
-            const effect = priceConfig.opt[value];
-            if (!effect) return;
+        const selectedOpts = formData.getAll('opt');
+        selectedOpts.forEach(value => {
+            const effect = priceConfig.opt[value];
+            if (!effect) return;
             addItem(priceConfig.opt, value);
-            if (effect.multiplier) {
-                multiplier *= effect.multiplier;
-                breakdown.multipliers.push(`${effect.text} (x${effect.multiplier})`);
-            }
-            if (effect.isDiscount) {
+            if (effect.isDiscount) {
                 breakdown.hasDiscount = true;
             }
-        });
-        let finalTotal = total * multiplier;
+        });
+
+        let multiplierChargeTotal = 0;
+        selectedOpts.forEach(value => {
+            const effect = priceConfig.opt[value];
+            if (!effect || !effect.multiplier) return;
+
+            const rate = effect.multiplier - 1;
+            const extraCharge = Math.round(total * rate);
+            multiplierChargeTotal += extraCharge;
+            breakdown.multipliers.push(`${effect.text} (+${Math.round(rate * 100)}%): ¥${extraCharge.toLocaleString()}`);
+        });
+        
+        let finalTotal = total * multiplierChargeTotal;
         let discountAmount = 0;
         if (breakdown.hasDiscount) {
             const discountedTotal = finalTotal / 1.3;
@@ -140,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         breakdownHtml += '</ul>';
         if (breakdown.multipliers.length > 0) {
-            breakdownHtml += `<div class="summary-item">${breakdown.multipliers.join(', ')}</div>`;
+            breakdownHtml += `<div class="summary-item">${breakdown.multipliers.join('<br>')}</div>`;
         }
         if (discountAmount > 0) {
             breakdownHtml += `<div class="summary-item">${priceConfig.opt.bd.text}: - ¥${Math.round(discountAmount).toLocaleString()}</div>`;
