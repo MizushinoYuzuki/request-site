@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const extraCharge = Math.round(total * effect.addRate);
             rateChargeTotal += extraCharge;
-            breakdown.multipliers.push(`${effect.text} (+${Math.round(effect.addRate)}%): ¥${extraCharge.toLocaleString()}`);
+            breakdown.multipliers.push(`${effect.text} (+${Math.round(effect.addRate * 100)}%): ¥${extraCharge.toLocaleString()}`);
         });
 
         let finalTotal = total + rateChargeTotal;
