@@ -1,84 +1,154 @@
-/* --- 基本リセット --- */
+/* =========================================
+   1. 変数定義（サイト全体で共通利用）
+========================================= */
+:root {
+  --bg-color: #f8f8f7;          /* 紙のようなオフホワイト */
+  --surface-color: #ffffff;     /* モバイルメニュー等の白面 */
+  --text-main: #1a1a1a;         /* 墨色 */
+  --text-sub: #4a4a4a;          /* 本文用ダークグレー */
+  --text-muted: #8a8a88;        /* 補助・キャプション用 */
+  --border-color: #e2e2df;      /* 1pxの極細罫線 */
+
+  /* アイコン由来カラー（アクセントのみに抑制使用） */
+  --accent-slate: #456990;      /* 始点色：リンク・強調用 */
+  --accent-teal: #49beaa;       /* 主色：選択色・微細アクセント */
+
+  --font-en: "Josefin Sans", sans-serif;
+  --font-ja: "LINE Seed JP", sans-serif;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   2. 基本リセット・ベース設定
+========================================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  background-color: #f5f5f5;
-  color: #222;
-  font-family: "Josefin Sans", sans-serif;
+::selection {
+  background-color: rgba(73, 190, 170, 0.22);
+  color: var(--text-main);
 }
 
-/* --- ヘッダー / ナビ --- */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-en), var(--font-ja);
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* =========================================
+   3. ヘッダー / ナビゲーション
+========================================= */
 header {
-  background-color: #eaeaea;
-  padding: 1rem 0;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .nav-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
+  padding: 1.4rem 2.5rem;
 }
 
-/* メニュー */
+.site-logo {
+  font-family: var(--font-en);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.site-logo:hover {
+  color: var(--accent-slate);
+}
+
 .menu {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: nowrap;
+  align-items: center;
   list-style: none;
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
-  gap: 2rem;
-}
-
-.menu li {
-  flex: 1 1 200px;
-  text-align: center;
+  gap: 2.5rem;
 }
 
 .menu li a {
-  display: block;
-  padding: 0.5rem 1rem;
+  position: relative;
+  display: inline-block;
+  padding: 0.3rem 0;
   text-decoration: none;
-  color: #444;
-  font-weight: bold;
-  transition: color 0.3s;
+  color: var(--text-muted);
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
 }
 
-.menu li a:hover {
-  color: #000;
+.menu li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-slate);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.menu li a:hover,
+.menu li a.is-current {
+  color: var(--text-main);
+}
+
+.menu li a:hover::after,
+.menu li a.is-current::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* ハンバーガーボタン */
 .hamburger {
-  width: 30px;
-  height: 24px;
+  width: 26px;
+  height: 18px;
   display: none;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  z-index: 10;
+  z-index: 110;
 }
 
 .hamburger span {
   display: block;
-  height: 3px;
-  background-color: #333;
-  border-radius: 2px;
-  transition: all 0.3s ease;
+  height: 1.5px;
+  background-color: var(--text-main);
+  transition: transform 0.3s var(--ease-smooth), opacity 0.25s ease;
   transform-origin: center;
 }
 
-/* アニメーション */
 .hamburger.active span:nth-child(1) {
-  transform: translateY(10px) rotate(45deg);
+  transform: translateY(8.25px) rotate(45deg);
 }
 
 .hamburger.active span:nth-child(2) {
@@ -86,74 +156,60 @@ header {
 }
 
 .hamburger.active span:nth-child(3) {
-  transform: translateY(-10px) rotate(-45deg);
+  transform: translateY(-8.25px) rotate(-45deg);
 }
 
-/* レスポンシブ */
-@media (max-width: 700px) {
-  .hamburger {
-    display: flex;
-  }
-  
-  .menu {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    display:flex;
-    flex-direction: column;
-    padding: 1rem;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    /* align-items: center; */
-
-    transform: translateY(100%);
-    transition: transform 0.3s ease-out, visibility 0.3s;
-    visibility: hidden;
-  }
-  
-  .menu li {
-    flex: none;
-    width: 100%;
-  }
-
-  .menu.show {
-    transform: translateY(0);
-    visibility: visible;
-  }
-}
-
-/* --- メイン中央レイアウト --- */
+/* =========================================
+   4. メインレイアウト（index固有）
+========================================= */
 .main-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4rem 2.5rem;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  align-items: center;
+  gap: 5rem;
+  width: 100%;
+  max-width: 880px;
+}
+
+/* アイコン側 */
+.icon-column {
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 3rem 1rem;
-  text-align: center;
-  min-height: 70vh;
-}
-
-/* --- ロゴ --- */
-.icon-wrapper {
-  max-width: 500px;
-}
-
-.main-icon {
-  width: 400px;
-  height: auto;
-  margin-bottom: 1rem;
 }
 
 .icon-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.icon-frame {
   position: relative;
-  display: inline-block;
+  width: 100%;
+  max-width: 280px;
 }
 
-.icon-link .main-icon {
-  transition: opacity 0.3s ease;
+.icon-frame .main-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.35s var(--ease-smooth);
 }
 
-.icon-link .hover-icon {
+.icon-frame .hover-icon {
   position: absolute;
   top: 0;
   left: 0;
@@ -168,40 +224,179 @@ header {
   opacity: 1;
 }
 
-/* --- テキスト部分 --- */
+.icon-caption {
+  margin-top: 1.25rem;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.icon-caption .arrow {
+  display: inline-block;
+  margin-left: 0.25rem;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.icon-link:hover .icon-caption {
+  color: var(--accent-slate);
+}
+
+.icon-link:hover .icon-caption .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* テキスト側 */
+.info-column {
+  text-align: left;
+}
+
+.role-label {
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--accent-slate);
+  margin-bottom: 0.9rem;
+}
+
 .name {
-  font-size: 1.8rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
+  font-family: var(--font-ja);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.name-en {
+  font-family: var(--font-en);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-left: 0.4rem;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  width: 48px;
+  margin: 1.8rem 0;
 }
 
 .description {
-  font-size: 1rem;
-  color: #333;
-  line-height: 50px;
+  font-family: var(--font-ja);
+  font-size: 0.95rem;
+  line-height: 2.15;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
 }
 
 .descript-link {
-  color: #444;
-  text-decoration: underline;
-  transition: color 0.3s;
+  font-family: var(--font-en);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1px;
+  margin: 0 0.15rem;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .descript-link:hover {
-  color: #111;
+  color: var(--accent-slate);
+  border-bottom-color: var(--accent-slate);
 }
 
-/* --- フッター --- */
+/* =========================================
+   5. フッター
+========================================= */
 footer {
-  text-align:        center;
-  padding:           2rem 0 1rem;
-  background-color:  transparent;
-  color:             #888;
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  padding: 1.5rem 2.5rem;
+  color: var(--text-muted);
 }
 
 footer small {
-  font-size:      0.85rem;
-  font-family:    'Josefin Sans', sans-serif;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  font-family: var(--font-en);
+  letter-spacing: 0.1em;
 }
 
+/* =========================================
+   6. レスポンシブ（タブレット・スマホ）
+========================================= */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 1.1rem 1.5rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--surface-color);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 105;
+  }
+
+  .menu.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .menu li a {
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+  }
+
+  .main-container {
+    padding: 3rem 1.5rem;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .icon-frame {
+    max-width: 210px;
+  }
+
+  .info-column {
+    text-align: center;
+  }
+
+  .name-en {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .divider {
+    margin: 1.5rem auto;
+  }
+
+  .description {
+    font-size: 0.9rem;
+    line-height: 2;
+  }
+}
