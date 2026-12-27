@@ -1,512 +1,559 @@
-/* --- 基本リセット --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-/* 全体のベーススタイル */
-body {
-    background-color: #f5f5f5;
-    color: #222;
-    font-family: 'Josefin Sans', sans-serif;
-  }
-
-/* ヘッダー / ナビ */
-header {
-    background-color: #eaeaea;
-    padding: 1rem 0;
+/* =========================================
+   Pricing ページ固有スタイル
+========================================= */
+.pricing-section + .pricing-section {
+  margin-top: 4.5rem;
 }
 
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 960px;
-  margin: 0 auto;
+.section-heading {
+  margin-bottom: 1.75rem;
 }
 
-/* メニュー */
-.menu {
+.section-label {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.section-heading h2 {
+  font-family: var(--font-ja);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+
+/* --- 基本料金・注意事項 --- */
+.base-rate-row {
   display: flex;
   justify-content: space-between;
-  flex-wrap: nowrap;
+  align-items: baseline;
+  padding: 1.4rem 0.25rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2.25rem;
+}
+
+.base-rate-label {
+  font-family: var(--font-ja);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+
+.base-rate-value {
+  font-family: var(--font-en);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+
+.base-rate-value small {
+  font-family: var(--font-ja);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+}
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.term-block h3 {
+  font-family: var(--font-ja);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.term-list {
   list-style: none;
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
-  gap: 2rem;
 }
 
-.menu li {
-  flex: 1 1 200px;
-  text-align: center;
-}
-
-.menu li a {
-  display: block;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  color: #444;
-  font-weight: bold;
-  transition: color 0.3s;
-}
-
-.menu li a:hover {
-  color: #000;
-}
-
-/* ハンバーガーボタン */
-.hamburger {
-  width: 30px;
-  height: 24px;
-  display: none;
-  flex-direction: column;
+.term-list li {
+  display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dotted var(--border-color);
+  font-family: var(--font-ja);
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.term-list li:last-child {
+  border-bottom: none;
+}
+
+.term-val {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.term-val.is-free {
+  color: var(--accent-teal);
+}
+
+.term-val.is-charge {
+  color: var(--status-red);
+}
+
+.term-text {
+  font-family: var(--font-ja);
+  font-size: 0.85rem;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  color: var(--text-sub);
+}
+
+/* --- フォーム全般 --- */
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2.25rem;
+}
+
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.form-group.is-conditional {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent-slate);
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-ja);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+
+.req-mark {
+  font-family: var(--font-en);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent-slate);
+}
+
+/* 入力欄・セレクト共通 */
+.request-form input[type="email"],
+.request-form select,
+.request-form textarea {
+  width: 100%;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-ja);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.request-form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+                    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
   cursor: pointer;
-  z-index: 10;
 }
 
-.hamburger span {
-  display: block;
-  height: 3px;
-  background-color: #333;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-  transform-origin: center;
+.request-form textarea {
+  resize: vertical;
 }
 
-/* アニメーション */
-.hamburger.active span:nth-child(1) {
-  transform: translateY(10px) rotate(45deg);
+.request-form input[type="email"]::placeholder,
+.request-form textarea::placeholder {
+  color: #b0b0ad;
+  font-size: 0.85rem;
 }
 
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
+.request-form input[type="email"]:focus,
+.request-form select:focus,
+.request-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-slate);
 }
 
-.hamburger.active span:nth-child(3) {
-  transform: translateY(-10px) rotate(-45deg);
+.request-form select:disabled {
+  background-color: #efefec;
+  color: var(--text-muted);
+  cursor: not-allowed;
 }
 
-/* レスポンシブ */
-@media (max-width: 700px) {
-  .hamburger {
-    display: flex;
-  }
-  
-  .menu {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    z-index: 9999;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    /* align-items: center; */
-
-    transform: translateY(100%);
-    transition: transform 0.3s ease-out, visibility 0.3s;
-    visibility: hidden;
-  }
-  
-  .menu li {
-    flex: none;
-    width: 100%;
-  }
-
-  .menu.show {
-    transform: translateY(0);
-    visibility: visible;
-  }
-}
-
-  header h1 {
-    margin: 0;
-    font-size: 2rem;
-    color: #064e3b;
-  }
-  
-  header p {
-    margin-top: 0.5rem;
-    color: #065f46;
-  }
-  
-  /* セクション共通 */
-  section {
-    padding: 2rem;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  
-  /* 料金目安 */
-  .pricing h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: #087f5b;
-  }
-
-  /* --- 注意事項エリアのスタイル --- */
-.notes-container {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    background-color: #f9f9f9; /* 薄いグレー背景 */
-    border-radius: 8px;
-    text-align: left;
-    border: 1px solid #eee;
-}
-
-.notes-container h3 {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 0.5rem;
-}
-
-.notes-list ul {
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
-    padding-left: 1.5rem;
-    list-style-type: disc;
-    color: #555;
-}
-
-/* 強調表示（赤・青） */
-.highlight-red {
-    color: #e74c3c;
-    font-weight: bold;
-}
-.highlight-blue {
-    color: #3498db;
-    font-weight: bold;
-}
-
-/* --- 無料修正回数エリアのスタイル --- */
+/* 修正回数インフォ・警告文 */
 .revision-info {
-    margin: 10px 0 20px 0;
-    padding: 15px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    animation: fadeIn 0.3s ease;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-color);
+  border-left: 2px solid var(--accent-teal);
+  background-color: var(--surface-color);
+  font-family: var(--font-ja);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+.revision-info.is-pv {
+  border-left-color: var(--status-amber);
 }
 
 .revision-label {
-    font-weight: bold;
-    display: block;
-    margin-bottom: 5px;
+  display: inline-block;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-right: 0.75rem;
 }
 
-/* MV選択時の色（例：青系） */
-.revision-info.is-mv {
-    background-color: #e8f4fd;
-    border-left: 5px solid #3498db;
-    color: #2c3e50;
-}
-
-/* PV選択時の色（例：オレンジ系） */
-.revision-info.is-pv {
-    background-color: #fdf2e9;
-    border-left: 5px solid #e67e22;
-    color: #2c3e50;
-}
-
-/* ふわっと表示させるアニメーション */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-  
-  .pricing ul {
-    list-style: none;
-    padding-left: 0;
-  }
-  
-  .pricing li {
-    background-color: #e6fcf5;
-    border-left: 5px solid #38d9a9;
-    padding: 1rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  /* フォーム */
-  form > label,
-  form> div.collapsible {
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
-  }
-  .form h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: #087f5b;
-  }
-  form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-  
-  /* ラベルと入力欄 */
-  label {
-    display: flex;
-    flex-direction: column;
-    font-weight: bold;
-    color: #1b4332;
-  }
-  
-  /* テキストエリアとインプット */
-  textarea,
-  input[type="email"],
-  select {
-    margin-top: 0.5rem;
-    padding: 0.6rem;
-    border: 1px solid #b2f2bb;
-    border-radius: 6px;
-    font-size: 1rem;
-    background-color: #ffffff;
-  }
-  
-  /* チェックボックスの整列 */
-  fieldset {
-    border: 1px solid #d3f9d8;
-    padding: 1rem;
-    border-radius: 8px;
-    background-color: #e9fce9;
-  }
-  
-  legend {
-    font-weight: bold;
-    color: #0ca678;
-    padding: 0 0.5rem;
-  }
-  
-  fieldset label {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0.5rem;
-    gap: 0.5rem;
-    font-weight: normal;
-  }
-
-  /* アニメーション対象の基本スタイル */
-  .collapsible {
-      overflow: hidden;
-      height: 0;
-      opacity: 0;
-      transition: height 0.3s ease-out, opacity 0.3s ease-out;
-  }
-  /* 表示されるときのアニメーション後のスタイル */
-  .collapsible.visible {
-      /* JavaScriptによって設定された高さに変化する */
-      height: var(--element-height);
-      opacity: 1;
-  }
-
-  /* 料金内訳のスタイル */
-  #price-breakdown {
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-      padding: 1rem;
-      background-color: #f8f9fa;
-      border-radius: 8px;
-      font-size: 0.9em;
-      line-height: 1.7;
-
-      /* 内訳がない場合は非表示 */
-      display: none;
-  }
-  #price-breakdown ul {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
-  }
-  #price-breakdown li {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #e9ecef;
-      padding: 0.5rem 0;
-  }
-  #price-breakdown li:last-child {
-      border-bottom: none;
-  }
-  #price-breakdown .item-text {
-      color: #495057;
-  }
-  #price-breakdown .item-price {
-      font-weight: bold;
-      color: #212529;
-  }
-  #price-breakdown .summary-item {
-      font-weight: bold;
-      color: #007bff;
-      border-top: 1px solid #dee2e6;
-      padding-top: 0.75rem;
-      margin-top: 0.5rem;
-  }
-  
-  /* 合計表示 */
-  #totalDisplay,
-  p {
-    background-color: #d3f9d8;
-    color: #1b4332;
-    padding: 1rem;
-    margin-top: 1rem;
-    font-weight: bold;
-    border-left: 5px solid #38d9a9;
-    border-radius: 4px;
-  }
-
-  /* 送信・リセットボタンのコンテナ */
-  .form-actions {
-      display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
-  }
-  /* コンテナ内のボタン共通スタイル */
-  .form-actions button {
-      flex: 1; /* ボタンの幅を均等に広げる */
-      padding: 0.8rem 1.2rem;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.2s ease;
-  }
-  
-  /* 送信ボタン */
-  button[type="submit"] {
-    background-color: #38d9a9;
-    color: white;
-    padding: 0.8rem 1.2rem;
-    border: none;
-    border-radius: 6px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
-  button[type="submit"]:hover {
-    background-color: #20c997;
-  }
-
-  /* リセットボタン */
-  #resetButton {
-      background-color: #f1f3f5;
-      color: #495057;
-      border: 1px solid #dee2e6;
-  }
-  #resetButton:hover {
-      background-color: #e9ecef;
-  }
-
-  
-  /* 共有ボタン用のスタイル */
-.share-buttons {
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-}
-
-.share-buttons button {
-    width: 50px;
-    height: 50px;
-    flex: none;
-
-    padding: 0;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    color: white;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    font-size: 1.5rem;
-
-    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
-}
-
-.share-buttons button:active {
-    transform: scale(0.95);
-}
-
-#shareViaEmail {
-    background-color: #007bff;
-}
-#shareViaEmail:hover {
-    background-color: #0069d9;
-}
-
-#shareViaUrl {
-    background-color: #28a745;
-}
-#shareViaUrl:hover {
-    background-color: #218838;
-}
-
-#shareViaText {
-    background-color: #6c757d;
-}
-#shareViaText:hover {
-    background-color: #5a6268;
-}
-
-/* 警告メッセージ用のスタイル */
 .warning-text {
-    font-size: 0.9em;
-    color: #c0392b;
-    margin-top: 0.5rem;
-    padding: 0.5rem;
-    background-color: #fbeae5;
-    border-radius: 4px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(194, 81, 81, 0.35);
+  border-left: 2px solid var(--status-red);
+  background-color: #fdfafa;
+  font-family: var(--font-ja);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--status-red);
 }
 
-/* トースト通知 */
+/* --- 追加オプション（チェックボックス） --- */
+.option-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.option-fieldset legend {
+  margin-bottom: 0.9rem;
+}
+
+.option-list {
+  border-top: 1px solid var(--border-color);
+}
+
+.option-sub-group {
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(69, 105, 144, 0.03);
+}
+
+.option-sub-group .checkbox-item:last-child {
+  border-bottom: none;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkbox-item:hover {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.checkbox-item input[type="checkbox"] {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border: 1px solid #b8b8b4;
+  background-color: var(--surface-color);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checkbox-item input[type="checkbox"]:checked {
+  background-color: var(--accent-slate);
+  border-color: var(--accent-slate);
+}
+
+.checkbox-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-label {
+  flex: 1;
+  font-family: var(--font-ja);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.checkbox-price {
+  font-family: var(--font-en);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.checkbox-price.is-discount {
+  font-family: var(--font-ja);
+  font-size: 0.75rem;
+  color: var(--accent-teal);
+}
+
+.checkbox-with-note {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.checkbox-with-note .checkbox-item {
+  border-bottom: none;
+}
+
+.option-note {
+  padding: 0 0.5rem 0.95rem 2.55rem;
+  font-family: var(--font-ja);
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+/* --- 見積もり結果パネル --- */
+.estimate-panel {
+  margin-top: 0.75rem;
+  padding: 1.85rem 2rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-top: 2px solid var(--accent-slate);
+}
+
+.estimate-eyebrow {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+#price-breakdown ul {
+  list-style: none;
+  margin-bottom: 0.75rem;
+}
+
+#price-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted var(--border-color);
+  font-family: var(--font-ja);
+  font-size: 0.88rem;
+  color: var(--text-sub);
+}
+
+#price-breakdown .item-price {
+  font-family: var(--font-en);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+#price-breakdown .summary-item {
+  font-family: var(--font-ja);
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: var(--text-sub);
+  text-align: right;
+}
+
+#totalDisplay {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--text-main);
+  font-family: var(--font-ja);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  text-align: right;
+}
+
+/* --- アクションボタン --- */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  appearance: none;
+  padding: 1rem 2rem;
+  font-family: var(--font-ja);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+}
+
+.btn-primary {
+  flex: 1;
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  border: 1px solid var(--text-main);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-slate);
+  border-color: var(--accent-slate);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-sub);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+/* --- 共有・コピーボタンエリア --- */
+.share-area {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.share-label {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.share-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-sub);
+  font-family: var(--font-ja);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.share-btn:hover {
+  border-color: var(--accent-slate);
+  color: var(--accent-slate);
+}
+
+/* --- トースト通知 --- */
 #toast {
-    visibility: hidden;
-    min-width: 250px;
-    background-color: #333;
-    color: #fff;
-    text-align: center;
-    border-radius: 50px;
-    padding: 14px 20px;
-
-    /* 画面下中央に配置 */
-    position: fixed;
-    z-index: 9999;
-    left: 50%;
-    bottom: 30px;
-    transform: translateX(-50%);
-
-    /* アニメーションの設定 */
-    opacity: 0;
-    transition: opacity 0.3s, bottom 0.3s, visibility 0.3s;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translate(-50%, 16px);
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-ja);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-smooth), visibility 0.3s ease;
+  z-index: 200;
 }
 
-/* 表示されたときの見た目 */
 #toast.show {
-    visibility: visible;
-    opacity: 1;
-    bottom: 50px
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
-/* --- フッター (コピーライト) --- */
-footer {
-    text-align: center;
-    padding: 2rem 0 1rem; /* 上に少し余白を取り、下は控えめに */
-    background-color: transparent; /* 背景に馴染ませる */
-    color: #888; /* 本文より少し薄いグレーにして控えめに */
-}
+/* --- レスポンシブ --- */
+@media (max-width: 768px) {
+  .pricing-section + .pricing-section {
+    margin-top: 3.5rem;
+  }
 
-footer small {
-    font-size: 0.85rem;
-    font-family: 'Josefin Sans', sans-serif; /* 英字を綺麗に見せる */
-    letter-spacing: 0.05em; /* 少し字間を空けてスタイリッシュに */
+  .terms-grid,
+  .form-row-2col {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .estimate-panel {
+    padding: 1.4rem 1.25rem;
+  }
+
+  #totalDisplay {
+    font-size: 1.12rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .share-buttons {
+    grid-template-columns: 1fr;
+  }
 }
