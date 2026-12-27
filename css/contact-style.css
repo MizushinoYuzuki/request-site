@@ -1,255 +1,206 @@
-/* --- 基本リセット --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-/* 全体のベーススタイル */
-body {
-    background-color: #f5f5f5;
-    color: #222;
-    font-family: 'Josefin Sans', sans-serif;    
-  }
-  
-  /* ヘッダー / ナビ */
-header {
-    background-color: #eaeaea;
-    padding: 1rem 0;
+/* =========================================
+   Contact ページ固有スタイル
+========================================= */
+.contact-section + .contact-section {
+  margin-top: 4.5rem;
 }
 
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 960px;
-  margin: 0 auto;
+.section-heading {
+  margin-bottom: 1.5rem;
 }
 
-/* メニュー */
-.menu {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  list-style: none;
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
-  gap: 2rem;
-}
-
-.menu li {
-  flex: 1 1 200px;
-  text-align: center;
-}
-
-.menu li a {
+.section-label {
   display: block;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  color: #444;
-  font-weight: bold;
-  transition: color 0.3s;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
 }
 
-.menu li a:hover {
-  color: #000;
-}
-
-/* ハンバーガーボタン */
-.hamburger {
-  width: 30px;
-  height: 24px;
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
-  z-index: 10;
-}
-
-.hamburger span {
-  display: block;
-  height: 3px;
-  background-color: #333;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-  transform-origin: center;
-}
-
-/* アニメーション */
-.hamburger.active span:nth-child(1) {
-  transform: translateY(10px) rotate(45deg);
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: translateY(-10px) rotate(-45deg);
-}
-
-/* レスポンシブ */
-@media (max-width: 700px) {
-  .hamburger {
-    display: flex;
-  }
-  
-  .menu {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    /* align-items: center; */
-
-    transform: translateY(100%);
-    transition: transform 0.3s ease-out, visibility 0.3s;
-    visibility: hidden;
-  }
-  
-  .menu li {
-    flex: none;
-    width: 100%;
-  }
-
-  .menu.show {
-    transform: translateY(0);
-    visibility: visible;
-  }
-}
-
-  header h1 {
-    margin: 0;
-    font-size: 2rem;
-    color: #064e3b;
-  }
-  
-  header p {
-    margin-top: 0.5rem;
-    color: #065f46;
-  }
-
-/* --- コンテンツ全体 --- */
-.site-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2rem;
-}
-
-/* --- Contact セクション --- */
-.contact {
-  margin-bottom: 3rem;
-  text-align: center;
-}
-
-.contact h1 {
-    font-size: 3rem;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-}
-
-.contact h2 {
-  font-size: 1.3rem;
-  margin: 6rem 0 2rem;
-  color: #333;
-}
-
-.contact-description,
-.contact-social {
-  font-size: 1rem;
-  color: #444;
-}
-
-/* --- 受付状況 --- */
-.availability-status {
-    padding: 1.5em;
-    margin: 2em auto;
-    background-color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    text-align: center;
-    max-width: 500px;
-}
-
-.availability-status h3 {
-    margin-top: 0;
-    margin-bottom: 1em;
-    font-size: 1.2em;
+.section-heading h2 {
+  font-family: var(--font-ja);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
 }
 
 .status-note {
-    font-size: 0.85em;
-    color: #666;
-    margin-top: -0.5em;
-    margin-bottom: 1em;
+  font-family: var(--font-ja);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
 }
 
-/* --- リストのスタイル --- */
-.availability-status ul {
-    list-style: none;
-    padding: 0;
-    margin:0 ;
+.section-text {
+  font-family: var(--font-ja);
+  font-size: 0.92rem;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
+  margin-bottom: 1.75rem;
 }
 
-.availability-status li {
-    font-size: 1.1em;
-    font-weight: bold;
-    padding: 0.25em 0;
-}
-
-/* --- SNSリンクエリア --- */
-.social ul {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
+/* --- 受付状況リスト --- */
+.status-list {
   list-style: none;
+  border-top: 1px solid var(--border-color);
 }
-.social a {
-  display: inline-block;
-  color: #333;
-  transition: color 0.3s;
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 0.25rem;
+  border-bottom: 1px solid var(--border-color);
 }
-.social a:hover {
-  color: #000;
+
+.status-month {
+  font-family: var(--font-ja);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
 }
-.social li {
-  width: 60px;
-  height: 60px;
-  margin: 3rem;
-  background-color: #e0e0e0;
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-ja);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.is-open .status-dot {
+  background-color: var(--accent-teal);
+}
+
+.is-consult .status-dot {
+  background-color: var(--status-amber);
+}
+
+.is-full .status-dot,
+.status-dot.is-full {
+  background-color: var(--status-red);
+}
+
+.is-full {
+  color: var(--text-muted);
+}
+
+/* --- 新規受付停止時の表示 --- */
+.status-closed {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.75rem 0.25rem;
+}
+
+.status-closed-title {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background-color 0.3s;
-}
-.social li:hover {
-  background-color: #cfcfcf;
-}
-
-i[class*="fa-"]:before {
-    display: inline-block;
-    text-decoration: none;
+  gap: 0.7rem;
+  font-family: var(--font-ja);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
 }
 
-/* --- フッター (コピーライト) --- */
-footer {
-    text-align: center;
-    padding: 2rem 0 1rem; /* 上に少し余白を取り、下は控えめに */
-    background-color: transparent; /* 背景に馴染ませる */
-    color: #888; /* 本文より少し薄いグレーにして控えめに */
+.status-closed .status-note {
+  margin-bottom: 0;
+  padding-left: 1.15rem;
 }
 
-footer small {
-    font-size: 0.85rem;
-    font-family: 'Josefin Sans', sans-serif; /* 英字を綺麗に見せる */
-    letter-spacing: 0.05em; /* 少し字間を空けてスタイリッシュに */
+/* --- 連絡先リスト --- */
+.channel-list {
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.channel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0.25rem;
+  border-bottom: 1px solid var(--border-color);
+  text-decoration: none;
+  color: var(--text-main);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.channel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.channel-label i {
+  width: 16px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.channel-value {
+  font-family: var(--font-en);
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  transition: color 0.25s ease;
+}
+
+.channel-arrow {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: transform 0.3s var(--ease-smooth), color 0.25s ease;
+}
+
+.channel-row.is-link:hover .channel-label,
+.channel-row.is-link:hover .channel-value,
+.channel-row.is-link:hover .channel-arrow {
+  color: var(--accent-slate);
+}
+
+.channel-row.is-link:hover .channel-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* --- レスポンシブ --- */
+@media (max-width: 768px) {
+  .contact-section + .contact-section {
+    margin-top: 3.5rem;
+  }
+
+  .channel-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1.1rem 0.25rem;
+  }
+
+  .channel-value {
+    font-size: 0.92rem;
+    word-break: break-all;
+  }
 }
