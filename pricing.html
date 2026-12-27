@@ -8,6 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" href="images/icon/icon_white.png" />
         <title>Pricing - mzsn.</title>
+        <link rel="stylesheet" href="css/common.css" />
         <link rel="stylesheet" href="css/pricing-style.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     </head>
@@ -15,6 +16,7 @@
     <body class="link-transition">
         <header>
             <nav class="nav-container">
+                <a href="index.html" class="site-logo">mzsn.</a>
                 <div class="hamburger" id="hamburger">
                     <span></span>
                     <span></span>
@@ -24,51 +26,82 @@
                     <li><a href="index.html">About</a></li>
                     <li><a href="works.html">Works</a></li>
                     <li><a href="workflow.html">Workflow</a></li>
-                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#" class="is-current">Pricing</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
         </header>
 
-        <main>
-            <section class="pricing">
-                <h2>料金の目安</h2>
-                <ul>
-                <li>基本料金：¥8,000</li>
-                </ul>
+        <main class="page-container">
+            <div class="page-header">
+                <p class="page-eyebrow">ESTIMATE &amp; REQUEST</p>
+                <h1 class="page-title">Pricing</h1>
+                <p class="page-lead">
+                    制作料金の目安とご依頼フォームです。<br>
+                    ご希望の条件を選択いただくと、下部に参考料金が自動算出されます。
+                </p>
+            </div>
+            
+            <section class="pricing-section">
+                <div class="section-heading">
+                    <span class="section-label">BASE RATE &amp; TERMS</span>
+                    <h2>料金の目安・注意事項</h2>
+                </div>
 
-                <div class="notes-container">
-                    <h3>注意事項</h3>
-                    <ul class="notes-list">
-                        <li>
-                            <strong>キャンセル料について</strong>
-                            <ul>
-                                <li>制作着手前：<span class="highlight-blue">無料</span></li>
-                                <li>素材共有後・制作着手後：依頼料金の<span class="highlight-red">50%</span></li>
-                                <li>ビデオコンテ提出後：依頼料金の<span class="highlight-red">100%</span></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <strong>構成決定後の変更について</strong>
-                            <ul>
-                                <li>ビデオコンテ提出し、構成が決定した後の大幅な変更：<br>依頼料金の<span class="highlight-red">80%を追加で請求いたします。</span></li>
-                            </ul>
-                        </li>
-                    </ul>
+                <div class="base-rate-row">
+                    <span class="base-rate-label">基本料金</span>
+                    <span class="base-rate-value">¥8,000<small>（税抜）～</small></span>
+                </div>
+
+                <div class="terms-grid">
+                    <div class="term-block">
+                        <h3>キャンセル料について</h3>
+                        <ul class="term-list">
+                            <li>
+                                <span class="term-cond">制作着手前</span>
+                                <span class="term-val is-free">無料</span>
+                            </li>
+                            <li>
+                                <span class="term-cond">素材共有後・制作着手後</span>
+                                <span class="term-val is-charge">依頼料金の 50%</span>
+                            </li>
+                            <li>
+                                <span class="term-cond">ビデオコンテ提出後</span>
+                                <span class="term-val is charge">依頼料金の 100%</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="term-block">
+                        <h3>構成決定後の変更について</h3>
+                        <p class="term-text">
+                            ビデオコンテを提出し、構成が決定したあとの大幅な変更につきましては、
+                            <span class="term-val is-charge">依頼料金の 80%</span>を追加で請求いたします。
+                        </p>
+                    </div>
                 </div>
             </section>
 
-            <section class="form">
-                <h2>依頼フォーム</h2>
-                    <form action="https://formspree.io/f/xvgalrbr" method="POST" id="requestForm">
-                        <label>
-                            お名前：
-                            <textarea name="pn" rows="1" required aria-required="true"></textarea>
-                        </label>
+            <section class="pricing-section">
+                <div class="section-heading">
+                    <span class="section-label">SIMULATOR &amp; FORM</span>
+                    <h2>参考お見積り・依頼フォーム</h2>
+                </div>
+                
+                    <form action="https://formspree.io/f/xvgalrbr" method="POST" id="requestForm" class="request-form">
+                        <div class="form-group">
+                            <label class="form-label" for="input-pn">
+                                お名前<span class="req-mark">REQUIRED</span>
+                            </label>
+                            <textarea id="input-pn" name="pn" rows="1" placeholder="活動名・ご担当者名をご記入ください" required aria-required="true"></textarea>
+                        </div>
                         
-                        <label>
-                            依頼内容：
-                            <select name="t" required aria-required="true">
+                        <div class="form-group">
+                            <label class="form-label" form="select-t">
+                                依頼内容<span class="req-mark">REQUIRED</span>
+                            </label>
+                            
+                            <select id="select-t" name="t" required aria-required="true">
                                 <option value="">選択してください</option>
                                 <option value="c">カバー楽曲MV</option>
                                 <option value="o">オリジナル楽曲MV</option>
@@ -77,137 +110,214 @@
                                 <option value="v">動画編集（Premiere Pro）</option>
                                 <option value="ot">その他</option>
                             </select>
-                        </label>
-
+                        </div>
+                        
                         <div id="revision-info" class="revision-info" style="display: none;">
-                            <span class="rivision-label">無料修正回数：</span>
+                            <span class="revision-label">無料修正回数：</span>
                             <span id="revision-text"></span>
                         </div>
                     
-                        <div id="coverOptions" style="display: none;">
-                            <label>
-                                MVスタイル：
-                                <select name="cs">
-                                    <option value="">選択してください</option>
-                                    <option value="h">本家風MV</option>
-                                    <option value="o">完全オリジナルMV</option>
-                                    <option value="hg">本家風合唱MV</option>
-                                    <option value="og">完全オリジナル合唱MV</option>
-                                </select>
+                        <div id="coverOptions" class="form-group is-conditional" style="display: none;">
+                            <label class="form-label" for="select-cs">
+                                MVスタイル
                             </label>
+                            
+                            <select id="select-cs" name="cs">
+                                <option value="">選択してください</option>
+                                <option value="h">本家風MV</option>
+                                <option value="o">完全オリジナルMV</option>
+                                <option value="hg">本家風合唱MV</option>
+                                <option value="og">完全オリジナル合唱MV</option>
+                            </select>
                         </div>
 
-                        <div id="originalOptions" style="display: none;">
-                            <label>
-                                MVスタイル：
-                                <select name="os">
-                                    <option value="">選択してください</option>
-                                    <option value="sp">シンプル</option>
-                                    <option value="st">ストーリー</option>
-                                    <option value="ly">リリックMV</option>
-                                    <option value="o-cho">合唱</option>
-                                </select>
+                        <div id="originalOptions" class="form-group is-conditional" style="display: none;">
+                            <label class="form-label" for="select-os">
+                                MVスタイル
                             </label>
+                            
+                            <select id="select-os" name="os">
+                                <option value="">選択してください</option>
+                                <option value="sp">シンプル</option>
+                                <option value="st">ストーリー</option>
+                                <option value="ly">リリックMV</option>
+                                <option value="o-cho">合唱</option>
+                            </select>
                         </div>
-                    
-                        <label>
-                            納期の希望：
-                            <select name="d" required aria-required="true" aria-describedby="deadline-warning">
-                                <option value="">選択してください</option>
-                                <option value="2w">2週間以内</option>
-                                <option value="1m">1月以内</option>
-                                <option value="2m">2月以内</option>
-                                <option value="3m">3月以内</option>
-                                <option value="4m">4月以内</option>
-                                <option value="5m">5月以内</option>
-                                <option value="6m">半年以内</option>
-                                <option value="none">指定なし</option>
-                            </select>
-                        </label>
-                    
-                        <label>
-                            3DCGの使用：
-                            <select name="cg" required aria-required="true">
-                                <option value="">選択してください</option>
-                                <option value="0">未使用</option>
-                                <option value="1">ワンポイント演出</option>
-                                <option value="2">空間演出</option>
-                            </select>
-                        </label>
 
-                        <div id="deadline-warning" class="warning-text" style="display: none;">
-                            ※エフェクトや複雑なアニメーションを用いた映像は制作不可となります。
+                        <div id="chorusCountOptions" class="form-group is-conditional" style="display: none;">
+                            <label class="form-label" for="select-p">
+                                合唱人数<span class="req-mark">REQUIRED</span>
+                            </label>
+                            
+                            <select id="select-p" name="p" required>
+                                <option value="">選択してください</option>
+                                <option value="2">2人</option>
+                                <option value="3">3人</option>
+                                <option value="4">4人</option>
+                                <option value="5">5人以上(6人以上は要相談)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row-2col">
+                            <div class="form-group">
+                                <label class="form-label" for="select-d">
+                                    納期の希望<span class="req-mark">REQUIRED</span>
+                                </label>
+                                
+                                <select id="select-d" name="d" required aria-required="true" aria-describedby="deadline-warning">
+                                    <option value="">選択してください</option>
+                                    <option value="2w">2週間以内</option>
+                                    <option value="1m">1月以内</option>
+                                    <option value="2m">2月以内</option>
+                                    <option value="3m">3月以内</option>
+                                    <option value="4m">4月以内</option>
+                                    <option value="5m">5月以内</option>
+                                    <option value="6m">半年以内</option>
+                                    <option value="none">指定なし</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="select-cg">
+                                    3DCGの使用<span class="req-mark">REQUIRED</span>
+                                </label>
+                                
+                                <select id="select-cg" name="cg" required aria-required="true">
+                                    <option value="">選択してください</option>
+                                    <option value="0">未使用</option>
+                                    <option value="1">ワンポイント演出</option>
+                                    <option value="2">空間演出</option>
+                                </select>
+                            </div>
                         </div>
                         
-                        <div id="chorusCountOptions" style="display: none;">
-                            <label>
-                                合唱人数：
-                                <select name="p" required>
-                                    <option value="">選択してください</option>
-                                    <option value="2">2人</option>
-                                    <option value="3">3人</option>
-                                    <option value="4">4人</option>
-                                    <option value="5">5人以上(6人以上は要相談)</option>
-                                </select>
-                            </label>
+                        <div id="deadline-warning" class="warning-text" style="display: none;">
+                            ※2週間以内の特急料金では、3DCGおよび複雑なエフェクト・アニメーションを用いた映像は制作不可となります。
                         </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contactSelect">
+                                ご希望の連絡手段<span class="req-mark">REQUIRED</span>
+                            </label>
                             
-                        <label>
-                            ご希望の連絡手段：
                             <select name="ct" id="contactSelect" required aria-required="true">
                                 <option value="">選択してください</option>
                                 <option value="email">メール</option>
                                 <option value="discord">Discord</option>
                             </select>
-                        </label>
-                            
-                        <div id="mailaddress" style="display: none;"><label>メールアドレス：<input type="email" name="email_id"></label></div>
-                        <div id="discordDM" style="display: none;"><label>Discordアカウント：<textarea name="discord_id" rows="1"></textarea></label></div>
+                        </div>
+                        
+                        <div id="mailaddress" class="form-group is-conditional" style="display: none;">
+                            <label class="form-label" for="input-email">メールアドレス</label>
+                            <input id="input-email" type="email" name="email_id" placeholder="example@domain.com">
+                        </div>
+                        <div id="discordDM" class="form-group is-conditional" style="display: none;">
+                            <label class="form-label" for="input-discord">Discordアカウント</label>
+                            <textarea id="input-discord" name="discord_id" rows="1" placeholder="ユーザー名をご記入ください"></textarea>
+                        </div>
                     
-                        <fieldset>
-                            <legend>追加オプション（該当するものにチェック）</legend>
-                            <div id="originalOptions-checkbox" style="display: none;">
-                                <label><input type="checkbox" name="opt" value="sb"> 絵コンテからの打ち合わせを希望する</label><br />
-                                <label><input type="checkbox" name="opt" value="su"> 二次使用料（ショート動画やX等への投稿）</label><br />
-                            </div>
-                            <label><input type="checkbox" name="opt" value="hs" /> 立ち絵の髪揺れあり</label><br />
-                            <label><input type="checkbox" name="opt" value="il" /> イラスト加工・レイヤー分け作業</label><br />
-                            <label><input type="checkbox" name="opt" value="nc" /> クレジット記載なし</label><br />
-                            <label><input type="checkbox" name="opt" value="pt" /> 実績公開時期の指定</label><br />
-                            <label><input type="checkbox" name="opt" value="ct" /> 著作権譲渡</label><br />
-                            <label><input type="checkbox" name="opt" value="cu" /> 商用利用</label><br />
-                            <label><input type="checkbox" name="opt" value="np" /> ポートフォリオ掲載不可</label><br />
-                            <label><input type="checkbox" name="opt" value="bd" aria-describedby="discount-description" />駆け出しクリエイター応援値引き<br />
-                            <small id="discount-description">※ 活動開始から1年以内の活動者さまのみです。<br />※ 月1のみの対応となります。</small>
-                        </label>
-                        </fieldset>
-                    
-                        <label>
-                            備考：
-                            <textarea name="msg" rows="4"></textarea>
-                        </label>
+                        <fieldset class="option-fieldset">
+                            <legend class="form-label">追加オプション（該当するものにチェック）</legend>
+                            <div class="option-list">
+                                <div id="originalOptions-checkbox" class="option-sub-group" style="display: none;">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="sb">
+                                        <span class="checkbox-label">絵コンテからの打ち合わせを希望する</span>
+                                        <span class="checkbox-price">+¥4,000</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="su">
+                                        <span class="checkbox-label">二次使用料（ショート動画やX等への投稿）</span>
+                                        <span class="checkbox-price">+30%</span>
+                                    </label>
+                                </div>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="hs" />
+                                        <span class="checkbox-label">立ち絵の髪揺れあり</span>
+                                        <span class="checkbox-price">+¥2,000</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="il" />
+                                        <span class="checkbox-label">イラスト加工・レイヤー分け作業</span>
+                                        <span class="checkbox-price">+¥5,000</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="pt" />
+                                        <span class="checkbox-label">実績公開時期の指定</span>
+                                        <span class="checkbox-price">+¥4,000</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="cu" />
+                                        <span class="checkbox-label">商用利用</span>
+                                        <span class="checkbox-price">+50%</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="nc" />
+                                        <span class="checkbox-label">クレジット記載なし</span>
+                                        <span class="checkbox-price">×1.5</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="ct" />
+                                        <span class="checkbox-label">著作権譲渡</span>
+                                        <span class="checkbox-price">×1.5</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="opt" value="np" />
+                                        <span class="checkbox-label">ポートフォリオ掲載不可</span>
+                                        <span class="checkbox-price">×2.0</span>
+                                    </label>
 
-                        <div id="price-breakdown"></div>
-                        <div id="totalDisplay">合計金額: ¥0</div>
+                                    <div class="checkbox-with-note">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="opt" value="bd" aria-describedby="discount-description" />
+                                            <span class="checkbox-label">駆け出しクリエイター応援値引き</span>
+                                            <span class="checkbox-price is-discount">割引</span>
+                                        </label>
+                                        <p id="discount-description" class="option-note">
+                                            ※ 活動開始から1年以内の活動者さまのみです。<br />
+                                            ※ 月1のみの対応となります。
+                                        </p>
+                                    </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-group">
+                            <label class="form-label" for="input-msg">備考</label>
+                            <textarea id="input-msg" name="msg" rows="4" placeholder="曲名・参考URL・ご予算やご要望などがあればご記入ください"></textarea>
+                        </div>
+                        
+                        <div class="estimate-panel">
+                            <p class="estimate-eyebrow">ESTIMATED TOTAL</p>
+                            <div id="price-breakdown"></div>
+                            <div id="totalDisplay">参考金額: ¥0（税込）</div>
+                        </div>
+                        
                         <!-- <button type="submit">フォームに送信</button> -->
 
                         <div class="form-actions">
-                            <button type="submit">フォームに送信</button>
-                            <button type="button" id="resetButton">選択をリセット</button>
+                            <button type="submit" class="btn-primary">フォームに送信する</button>
+                            <button type="button" id="resetButton" class="btn-secondary">選択をリセット</button>
                         </div>
                     </form>
 
-                <div class="share-buttons">
-                    <button id="shareViaEmail" type="button" title="メールで共有">
-                        <i class="fa-solid fa-envelope"></i>
-                    </button>
-                    <button id="shareViaUrl" type="button" title="URLをコピー">
-                        <i class="fa-solid fa-link"></i>
-                    </button>
-                    <button id="shareViaText" type="button" title="内容をコピー">
-                        <i class="fa-solid fa-clipboard"></i>
-                    </button>
-                </div>
+                    <div class="share-arena">
+                        <p class="share-label">SHARE / COPY ESTIMATE</p>
+                        <div class="share-buttons">
+                            <button id="shareViaEmail" type="button" class="share-btn" title="メールで共有">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                <span>メールで送る</span>
+                            </button>
+                            <button id="shareViaUrl" type="button" class="share-btn" title="URLをコピー">
+                                <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                <span>URLをコピー</span>
+                            </button>
+                            <button id="shareViaText" type="button" class="share-btn" title="内容をコピー">
+                                <i class="fa-solid fa-clipboard" aria-hidden="true"></i>
+                                <span>内容をコピー</span>
+                            </button>
+                        </div>
+                    </div>
             </section>
         </main>
 
@@ -215,7 +325,7 @@
             <p><small>&copy; 2025 - <span id="currentYear"></span> mzsn. All Rights Reserved.</small></p>
         </footer>
 
-        <div id="toast"></div>
+        <div id="toast" role="status" aria-live="polite"></div>
 
         <script src="js/pricing.js" type="module"></script>
         
