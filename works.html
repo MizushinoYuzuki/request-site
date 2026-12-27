@@ -664,21 +664,27 @@
         </footer>
     
         <script>
-            document.getElementById("currentYear").textContent = new Date().getFullYear();
-            
+            const currentYearEl = document.getElementById("currentYear");
+            if (currentYearEl) {
+                currentYearEl.textContent = new Date().getFullYear();
+            }
+
             document.addEventListener("DOMContentLoaded", function () {
                 const hamburger = document.getElementById("hamburger");
                 const navMenu = document.getElementById("nav-menu");
-    
-                hamburger.addEventListener("click", function () {
-                    hamburger.classList.toggle("active");
-                    navMenu.classList.toggle("show");
-                });
-    
+
+                if (hamburger && navMenu) {
+                    hamburger.addEventListener("click", function () {
+                        hamburger.classList.toggle("active");
+                        navMenu.classList.toggle("show");
+                    });
+                }
+
+                // カテゴリ絞り込み・件数カウント
                 const filterTabs = document.querySelectorAll(".filter-tab");
-                const workLinks  = document.querySelectorAll(".work-link");
-                const worksCount = document.getElementedById("worksCount");
-    
+                const workLinks = document.querySelectorAll(".work-link");
+                const worksCount = document.getElementById("worksCount");
+
                 function updateFilter(category) {
                     let visibleCount = 0;
                     workLinks.forEach((item) => {
@@ -690,7 +696,7 @@
                         worksCount.textContent = visibleCount;
                     }
                 }
-    
+
                 filterTabs.forEach((tab) => {
                     tab.addEventListener("click", () => {
                         filterTabs.forEach((t) => {
@@ -702,6 +708,7 @@
                         updateFilter(tab.dataset.filter);
                     });
                 });
+
                 updateFilter("all");
             });
         </script>
