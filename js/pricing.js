@@ -27,9 +27,9 @@ document.addEventListener("DOMContentLoaded", function () {
             il: { price: 5000, text: "イラスト加工・レイヤー分け作業" },
             su: { addRate: 0.3, text: "二次使用料" },
             cu: { addRate: 0.5, text: "商用利用" },
-            nc: { multiplier: 1.5, text: "クレジット記載なし" },
-            ct: { multiplier: 1.5, text: "著作権譲渡" },
-            np: { multiplier: 2, text: "ポートフォリオ掲載不可" },
+            nc: { multiplier: 2, text: "クレジット記載なし" },
+            ct: { multiplier: 2, text: "著作権譲渡" },
+            np: { multiplier: 3, text: "ポートフォリオ掲載不可" },
             bd: { isDiscount: true, text: "駆け出しクリエイター応援値引き" }
         }
     };
