@@ -1,308 +1,164 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background-color: #f5f5f5;
-  color: #222;
-  font-family: "Josefin Sans", sans-serif;
-}
-
-/* --- ヘッダー / ナビ --- */
-header {
-  background-color: #eaeaea;
-  padding: 1rem 0;
-}
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-/* メニュー */
-.menu {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: nowrap;
+/* =========================================
+   Workflow ページ固有スタイル
+========================================= */
+.flow-list {
   list-style: none;
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
-  gap: 2rem;
+  border-top: 1px solid var(--border-color);
 }
 
-.menu li {
-  flex: 1 1 200px;
-  text-align: center;
+.flow-item {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2.5rem;
+  align-items: baseline;
+  padding: 2.4rem 0.25rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.menu li a {
-  display: block;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  color: #444;
-  font-weight: bold;
-  transition: color 0.3s;
-}
-
-.menu li a:hover {
-  color: #000;
-}
-
-/* ハンバーガーボタン */
-.hamburger {
-  width: 30px;
-  height: 24px;
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
-  z-index: 10;
-}
-
-.hamburger span {
-  display: block;
-  height: 3px;
-  background-color: #333;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-  transform-origin: center;
-}
-
-/* アニメーション */
-.hamburger.active span:nth-child(1) {
-  transform: translateY(10px) rotate(45deg);
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: translateY(-10px) rotate(-45deg);
-}
-
-/* レスポンシブ */
-@media (max-width: 700px) {
-  .hamburger {
-    display: flex;
-  }
-  
-  .menu {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    display:flex;
-    flex-direction: column;
-    padding: 1rem;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    /* align-items: center; */
-
-    z-index: 100;
-
-    transform: translateY(100%);
-    transition: transform 0.3s ease-out, visibility 0.3s;
-    visibility: hidden;
-  }
-  
-  .menu li {
-    flex: none;
-    width: 100%;
-  }
-
-  .menu.show {
-    transform: translateY(0);
-    visibility: visible;
-  }
-}
-
-/* --- メイン中央レイアウト --- */
-.main-container {
+/* 左カラム：ステップ番号 */
+.flow-index {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 3rem 1rem;
-  text-align: center;
-  min-height: 70vh;
-}
-
-/* --- ロゴ --- */
-.icon-wrapper {
-  max-width: 500px;
-}
-
-.main-icon {
-  width: 400px;
-  height: auto;
-  margin-bottom: 1rem;
-}
-
-.flow-section {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 40px 20px;
-}
-
-.page-title {
-    text-align: center;
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-}
-
-.page-subtitle {
-    text-align: center;
-    color: #888;
-    margin-bottom: 3rem;
-    font-family: 'Josefin Sans', sans-serif;
-    letter-spacing: 0.1em;
-}
-
-.timeline {
-    position: relative;
-    padding: 0;
-    list-style: none;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 20px;
-    width: 2px;
-    background: #e0e0e0;
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 40px;
-    padding-left: 60px;
-}
-
-.timeline-icon {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 40px;
-    height: 40px;
-    background: #333;
-    color: #fff;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 40px;
-    z-index: 1;
-    font-size: 1.2rem;
-    box-shadow: 0 0 0 4px #fff;
-}
-
-.timeline-content {
-    background: #f9f9f9;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .step-label {
-    display: block;
-    font-size: 0.8rem;
-    color: #888;
-    font-weight: bold;
-    margin-bottom: 5px;
-    font-family: 'Josefin Sans', sans-serif;
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
 }
 
-.timeline-content h3 {
-    margin-bottom: 10px;
-    font-size: 1.2rem;
+.step-number {
+  font-family: var(--font-en);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--accent-slate);
 }
 
-.timeline-content p {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #555;
+/* 右カラム：工程内容 */
+.flow-content h3 {
+  font-family: var(--font-ja);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+}
+
+.flow-content p {
+  font-family: var(--font-ja);
+  font-size: 0.92rem;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
 }
 
 .highlight-text {
-    color: #e74c3c;
-    font-weight: bold;
+  color: var(--text-main);
+  font-weight: 700;
+  border-bottom: 1px solid var(--accent-teal);
+  padding-bottom: 1px;
 }
 
+.flow-note {
+  margin-top: 0.65rem;
+  font-size: 0.8rem !important;
+  line-height: 1.7 !important;
+  color: var(--text-muted) !important;
+}
+
+/* --- 下部CTAエリア --- */
 .flow-cta {
-    text-align: center;
-    margin-top: 60px;
+  margin-top: 4.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 0.25rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.flow-cta p {
-    margin-bottom: 15px;
-    font-weight: bold;
+.cta-lead {
+  font-family: var(--font-ja);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
 }
 
 .cta-button {
-    display: inline-block;
-    background: #333;
-    color: #fff;
-    padding: 15px 40px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.95rem 1.8rem;
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  border: 1px solid var(--text-main);
+  font-family: var(--font-ja);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+}
+
+.cta-arrow {
+  font-family: var(--font-en);
+  transition: transform 0.3s var(--ease-smooth);
 }
 
 .cta-button:hover {
-    background: #555;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  background-color: var(--accent-slate);
+  border-color: var(--accent-slate);
+  color: #ffffff;
 }
 
-@media (min-width: 700px) {
-    .timeline::before {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    .timeline-item {
-        width: 50%;
-        padding-left: 0;
-        margin-bottom: 0;
-    }
-
-    .timeline-icon {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    .timeline-item:nth-child(odd) {
-        left: 0;
-        padding-right: 40px;
-        text-align: right;
-    }
-
-    .timeline-item:nth-child(even) {
-        left: 50%;
-        padding-left: 40px;
-        text-align: left;
-    }
-
+.cta-button:hover .cta-arrow {
+  transform: translateX(4px);
 }
 
-/* --- フッター (コピーライト) --- */
-footer {
-    text-align: center;
-    padding: 2rem 0 1rem; /* 上に少し余白を取り、下は控えめに */
-    background-color: transparent; /* 背景に馴染ませる */
-    color: #888; /* 本文より少し薄いグレーにして控えめに */
-}
+/* --- レスポンシブ --- */
+@media (max-width: 768px) {
+  .flow-item {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1.8rem 0.25rem;
+  }
 
-footer small {
-    font-size: 0.85rem;
-    font-family: 'Josefin Sans', sans-serif; /* 英字を綺麗に見せる */
-    letter-spacing: 0.05em; /* 少し字間を空けてスタイリッシュに */
+  .flow-index {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .step-number {
+    font-size: 1.45rem;
+  }
+
+  .flow-content h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .flow-content p {
+    font-size: 0.88rem;
+    line-height: 1.9;
+  }
+
+  .flow-cta {
+    margin-top: 3.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem 0.25rem;
+  }
+
+  .cta-button {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
